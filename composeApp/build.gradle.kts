@@ -995,6 +995,7 @@ val buildWindowsPlayerBridge = tasks.register<Exec>("buildWindowsPlayerBridge") 
     notCompatibleWithConfigurationCache("Builds a host-local player bridge against WebView2 and libmpv for Windows.")
     enabled = isWindowsHost
     inputs.file(windowsPlayerBridgeSource)
+    inputs.file(layout.projectDirectory.file("src/desktopMain/native/windows/local_playback_timeline.h"))
     inputs.file(layout.projectDirectory.file("src/desktopMain/native/windows/discord_share_protocol.h"))
     inputs.file(layout.projectDirectory.file("src/desktopMain/native/windows/discord_share_safety.h"))
     inputs.file(layout.projectDirectory.file("src/desktopMain/native/windows/surround_upmix_policy.h"))
