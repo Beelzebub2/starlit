@@ -36,6 +36,8 @@ Local and debug builds use the mobile version in `iosApp/Configuration/Version.x
 
 ## Releases
 
+For new standalone mobile releases, the [mobile repository](https://github.com/starlit-tv/starlit-mobile) owns the source and public update channel. The manually dispatched standalone Android signing workflow calls a pinned, reviewed build-and-sign workflow from that repository. The original signing configuration remains here; the workflow returns only verified signed APKs and release metadata. The mobile repository verifies and publishes those packages. The shared legacy release pipeline remains unchanged.
+
 Every `vX.Y.Z` release tag publishes the Windows installer and signed Full APKs together (`Starlit-Android-<abi>-X.Y.Z.apk`; most phones need `arm64-v8a`). The release workflow builds the APKs with the release version (`-Pnuvio.app.versionName` / `-Pnuvio.app.versionCode` from `composeApp/Configuration/DesktopVersion.properties`), so the in-app updater compares the installed APK with the release tag. The unsigned APK build receives only the official public account-server URL and client key from repository secrets. A separate job that runs only GitHub's own actions signs the APKs with the private signing credentials in `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`, so third-party build actions never see the signing key. A release stops before publishing if the required account-server or signing settings are missing.
 
 The Full updater checks this fork's public GitHub releases and picks the APK for the phone's ABI. Play Store builds disable the in-app updater.
