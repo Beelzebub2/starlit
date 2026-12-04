@@ -1,0 +1,35 @@
+name: Build and sign standalone Android release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Stable mobile release tag
+        required: true
+        type: string
+      source_sha:
+        description: Exact reviewed mobile Dev revision
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: standalone-mobile-signing
+  cancel-in-progress: false
+
+jobs:
+  build-and-sign:
+    if: github.repository == 'Beelzebub2/starlit' && github.ref == 'refs/heads/Dev'
+    uses: starlit-tv/starlit-mobile/.github/workflows/android-build-sign.yml@a0a9e045e29dcd168951e3ceb21da26d00d1585a
+    with:
+      release_tag: ${{ inputs.release_tag }}
+      source_sha: ${{ inputs.source_sha }}
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      STARLIT_OFFICIAL_SUPABASE_URL: ${{ secrets.STARLIT_OFFICIAL_SUPABASE_URL }}
+      STARLIT_OFFICIAL_SUPABASE_ANON_KEY: ${{ secrets.STARLIT_OFFICIAL_SUPABASE_ANON_KEY }}
