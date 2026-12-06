@@ -19,6 +19,9 @@ Made by [Beelzebub2](https://github.com/Beelzebub2) · Based on [Nuvio](https://
 
 </div>
 
+> [!IMPORTANT]
+> Starlit 2.0.0 and newer releases are maintained in the [desktop](https://github.com/starlit-tv/starlit-desktop), [mobile](https://github.com/starlit-tv/starlit-mobile), and [TV](https://github.com/starlit-tv/starlit-tv) repositories. The [update migration guide](docs/STANDALONE-UPDATE-MIGRATION.md) describes the compatibility release for existing installations and supported update paths.
+
 > [!NOTE]
 > Starlit is a personal build of Nuvio, maintained by Beelzebub2. It isn't an official Nuvio release, so please report Starlit problems here rather than to the Nuvio team. Up to version 1.0.14 it was called Nuvio Native.
 
