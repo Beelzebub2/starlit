@@ -22,7 +22,7 @@ concurrency:
 jobs:
   build-and-sign:
     if: github.repository == 'Beelzebub2/starlit' && github.ref == 'refs/heads/Dev'
-    uses: starlit-tv/starlit-mobile/.github/workflows/android-build-sign.yml@a0a9e045e29dcd168951e3ceb21da26d00d1585a
+    uses: starlit-tv/starlit-mobile/.github/workflows/android-build-sign.yml@5da07a9625d91a6ccd8c2fd0623cf1b4c43d0437
     with:
       release_tag: ${{ inputs.release_tag }}
       source_sha: ${{ inputs.source_sha }}
